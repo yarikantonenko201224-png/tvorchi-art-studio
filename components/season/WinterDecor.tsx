@@ -65,31 +65,88 @@ export function Baubles() {
   );
 }
 
-/* Сани с оленями пролетают по небу */
+/* Сани с оленями летят слева направо: впереди (справа) олени, за ними сани с Капі,
+   позади искристый след. Ноги оленей бегут, сани слегка покачиваются. */
+function Deer({ x, lead = false }: { x: number; lead?: boolean }) {
+  return (
+    <g transform={`translate(${x} 22)`} className={`wd-deer${lead ? ' wd-deer--lead' : ''}`}>
+      {/* задние ноги */}
+      <g className="wd-leg wd-leg--back">
+        <path d="M14 34 L 8 48 L 2 56" stroke="#7A4A2A" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M20 34 L 18 50 L 24 58" stroke="#6B4226" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </g>
+      {/* передние ноги */}
+      <g className="wd-leg wd-leg--front">
+        <path d="M44 34 L 54 44 L 62 42" stroke="#7A4A2A" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M40 35 L 44 50 L 52 54" stroke="#6B4226" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </g>
+      {/* тело */}
+      <path d="M6 28 C 4 18, 14 12, 28 13 C 40 13, 50 16, 52 24 C 54 32, 46 38, 30 38 C 16 38, 8 36, 6 28 Z" fill="#A8693F" />
+      <path d="M14 32 C 22 37, 38 37, 48 31 C 44 36, 36 38, 28 38 C 20 38, 16 36, 14 32 Z" fill="#E2B88A" />
+      <path d="M6 22 C 0 20, 0 14, 4 12 C 6 16, 8 18, 8 20 Z" fill="#FFF4E2" />
+      {/* шея и голова */}
+      <path d="M44 18 C 48 8, 52 2, 58 -2 L 66 4 C 60 8, 56 16, 52 24 Z" fill="#A8693F" />
+      <ellipse cx="66" cy="0" rx="11" ry="7.5" fill="#B87A4B" transform="rotate(18 66 0)" />
+      <ellipse cx="75" cy="4" rx="4.5" ry="3.6" fill={lead ? '#3A2418' : '#5A3A22'} />
+      <circle cx="65" cy="-2" r="1.8" fill="#1B1230" />
+      <path d="M58 -6 C 54 -12, 56 -14, 60 -10 Z" fill="#8B5A3C" />
+      {/* рога */}
+      <path d="M60 -7 C 58 -18, 52 -24, 46 -26 M56 -17 C 52 -18, 50 -16, 48 -14 M58 -12 C 62 -20, 60 -26, 56 -30 M66 -6 C 70 -16, 76 -20, 82 -20 M72 -14 C 72 -20, 70 -24, 68 -26 M76 -18 C 80 -24, 80 -28, 78 -30" stroke="#6B4226" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+      {/* упряжь с бубенцом */}
+      <path d="M40 15 C 42 24, 42 30, 38 37" stroke="#C8102E" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <path d="M40 15 C 42 24, 42 30, 38 37" stroke="#FBD668" strokeWidth="1.6" strokeDasharray="2 4" fill="none" />
+      <circle className="wd-bell" cx="43" cy="30" r="3.6" fill="#FBD668" stroke="#C99300" strokeWidth="1.2" />
+    </g>
+  );
+}
+
 export function Sleigh() {
   return (
     <div className="wd-sleigh" aria-hidden="true">
-      <svg viewBox="0 0 260 70" width="260" height="70">
-        <g fill="#1E3A5F">
-          {[0, 52].map((x) => (
-            <g key={x} transform={`translate(${x} 0)`} className="wd-deer">
-              <path d="M18 38 C 18 30, 26 26, 36 27 L 44 22 L 48 26 L 42 32 C 44 38, 40 44, 32 44 L 28 56 L 24 56 L 25 44 L 20 44 L 16 56 L 12 56 L 15 42 C 12 42, 10 40, 10 38 Z" />
-              <path d="M44 22 L 42 12 M44 18 L 50 14 M42 14 L 38 8 M46 20 L 52 20" stroke="#1E3A5F" strokeWidth="2.4" strokeLinecap="round" />
-            </g>
-          ))}
-          <path d="M100 40 L 120 40 M60 34 L 120 40" stroke="#1E3A5F" strokeWidth="1.6" />
-          <path d="M118 30 C 118 22, 130 20, 142 22 L 196 22 C 204 22, 208 30, 204 38 L 200 46 L 128 46 C 120 46, 118 40, 118 30 Z" />
-          <path d="M120 52 L 210 52 C 220 52, 224 44, 220 40" stroke="#1E3A5F" strokeWidth="3.4" fill="none" strokeLinecap="round" />
-          <path d="M140 48 v4 M190 48 v4" stroke="#1E3A5F" strokeWidth="3" />
-          <circle cx="166" cy="12" r="9" />
-          <path d="M150 22 C 152 14, 160 10, 168 10 C 178 10, 182 16, 182 22 Z" />
-          <path d="M158 6 L 176 2 L 172 10 Z" fill="#C8102E" />
-          <rect x="178" y="10" width="20" height="14" rx="3" fill="#F26F21" />
-          <path d="M188 10 v14 M178 17 h20" stroke="#FBD668" strokeWidth="2" />
+      <svg viewBox="0 0 380 120" width="300" height="95">
+        <defs>
+          <linearGradient id="wdSl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#E2443A" /><stop offset="1" stopColor="#A50E24" />
+          </linearGradient>
+        </defs>
+        {/* искристый след позади */}
+        <g className="wd-trail">
+          <path d="M0 92 C 20 86, 34 96, 54 90" stroke="#FBD668" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 7" fill="none" />
+          <path d="M6 80 L 8 84 L 12 86 L 8 88 L 6 92 L 4 88 L 0 86 L 4 84 Z" fill="#FBD668" />
+          <path d="M28 70 L 29.5 73 L 33 74 L 29.5 75 L 28 78 L 26.5 75 L 23 74 L 26.5 73 Z" fill="#FFF1B8" />
+          <circle cx="18" cy="100" r="2" fill="#fff" /><circle cx="40" cy="84" r="1.6" fill="#FBD668" /><circle cx="50" cy="102" r="1.4" fill="#fff" />
         </g>
-        <g className="wd-trail" fill="#FBD668">
-          <circle cx="226" cy="44" r="2.4" /><circle cx="238" cy="40" r="1.8" /><circle cx="248" cy="46" r="1.4" /><circle cx="256" cy="42" r="1" />
+        <g className="wd-sleigh-body" transform="translate(52 0)">
+          {/* мешок с подарками */}
+          <path d="M8 58 C 2 40, 12 22, 30 22 C 46 22, 50 38, 46 58 Z" fill="#A86B3C" />
+          <path d="M18 26 C 24 18, 34 18, 38 24" stroke="#7A4A2A" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <rect x="16" y="12" width="16" height="14" rx="2" fill="#2F7FD0" /><path d="M24 12 v14 M16 19 h16" stroke="#fff" strokeWidth="2.4" />
+          <rect x="30" y="16" width="13" height="11" rx="2" fill="#FBD668" /><path d="M36.5 16 v11" stroke="#C8102E" strokeWidth="2.4" />
+          {/* Капі-кучер */}
+          <g className="wd-driver">
+            <ellipse cx="74" cy="44" rx="15" ry="13" fill="#C9936A" />
+            <ellipse cx="80" cy="48" rx="8" ry="6" fill="#A9744E" />
+            <circle cx="77" cy="40" r="2" fill="#2A1A10" />
+            <circle cx="70" cy="47" r="3" fill="#F7A6B8" opacity=".7" />
+            <path d="M60 36 C 60 22, 88 22, 88 36 Z" fill="#F26F21" />
+            <rect x="58" y="33" width="32" height="6" rx="3" fill="#2F7FD0" />
+            <circle className="wd-pom" cx="74" cy="21" r="5" fill="#fff" />
+            <path d="M62 56 C 70 60, 80 60, 88 55 L 88 62 C 80 66, 70 66, 62 62 Z" fill="#2F7FD0" />
+            <path d="M86 58 C 96 56, 104 54, 112 52" stroke="#A9744E" strokeWidth="5" strokeLinecap="round" fill="none" />
+          </g>
+          {/* сани */}
+          <path d="M4 58 C 0 46, 4 36, 14 38 C 8 42, 8 50, 14 58 L 104 58 C 118 58, 122 50, 132 50 C 128 68, 118 82, 100 84 L 26 84 C 12 84, 6 74, 4 58 Z" fill="url(#wdSl)" />
+          <path d="M14 66 L 116 66" stroke="#FBD668" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M30 74 C 40 70, 50 78, 60 74 S 80 70, 90 74" stroke="#FBD668" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          <path d="M34 84 L 32 98 M92 84 L 96 98" stroke="#C99300" strokeWidth="3.6" strokeLinecap="round" />
+          <path d="M8 98 L 116 98 C 132 98, 140 90, 136 80 C 134 74, 126 76, 128 82" stroke="#C99300" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {/* снег на санях */}
+          <path d="M10 58 C 18 52, 30 54, 40 56 C 52 52, 70 54, 84 56 C 92 54, 100 55, 104 58 Z" fill="#fff" />
         </g>
+        {/* вожжи */}
+        <path className="wd-reins" d="M164 52 C 190 62, 210 56, 232 52 M200 58 C 236 66, 268 58, 302 50" stroke="#FBD668" strokeWidth="1.8" fill="none" />
+        <Deer x={194} />
+        <Deer x={274} lead />
       </svg>
     </div>
   );

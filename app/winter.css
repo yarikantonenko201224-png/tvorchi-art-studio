@@ -122,17 +122,32 @@
 @keyframes wdTwinkle{0%,100%{opacity:.2; transform:scale(.6) rotate(0)} 50%{opacity:1; transform:scale(1.1) rotate(45deg)}}
 
 /* --- сани --- */
-.wd-sleigh{position:absolute; left:0; top:70px; z-index:1; pointer-events:none; animation:wdFly 26s linear infinite; opacity:.85}
-.wd-sleigh svg{display:block; animation:wdSleighBob 1.4s ease-in-out infinite}
-.wd-deer:nth-child(2){animation:wdSleighBob 1.4s ease-in-out infinite .2s}
-.wd-trail circle{animation:wdTwinkle 1.2s ease-in-out infinite}
+.wd-sleigh{position:absolute; left:0; top:70px; z-index:1; pointer-events:none; animation:wdFly 26s linear infinite; opacity:1}
+.wd-sleigh svg{display:block; overflow:visible}
 @keyframes wdFly{
   0%{transform:translateX(-300px) translateY(30px) rotate(-6deg)}
   38%{transform:translateX(calc(100vw + 40px)) translateY(-30px) rotate(-4deg)}
   100%{transform:translateX(calc(100vw + 40px)) translateY(-30px)}
 }
 @keyframes wdSleighBob{50%{transform:translateY(-5px)}}
-@media(max-width:560px){ .wd-sleigh{top:46px} .wd-sleigh svg{width:160px; height:44px} }
+@media(max-width:560px){ .wd-sleigh{top:46px} .wd-sleigh svg{width:180px; height:57px} }
+.wd-sleigh{filter:drop-shadow(0 10px 12px rgba(30,60,110,.18))}
+.wd-deer{animation:wdDeerBob .5s ease-in-out infinite alternate}
+.wd-deer--lead{animation-delay:-.25s}
+.wd-leg{transform-box:fill-box; transform-origin:50% 0}
+.wd-leg--front{animation:wdLegF .5s ease-in-out infinite alternate}
+.wd-leg--back{animation:wdLegB .5s ease-in-out infinite alternate}
+.wd-deer--lead .wd-leg{animation-delay:-.25s}
+@keyframes wdDeerBob{from{translate:0 0} to{translate:0 -3px}}
+@keyframes wdLegF{from{transform:rotate(18deg)} to{transform:rotate(-22deg)}}
+@keyframes wdLegB{from{transform:rotate(-24deg)} to{transform:rotate(16deg)}}
+.wd-bell{animation:wdBell .5s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 0}
+@keyframes wdBell{to{transform:rotate(25deg)}}
+.wd-sleigh-body{animation:wdDeerBob .6s ease-in-out infinite alternate -.1s}
+.wd-pom{animation:wdBell .6s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%}
+.wd-trail{animation:wdTrail 1s ease-in-out infinite}
+@keyframes wdTrail{50%{opacity:.4}}
+@media (prefers-reduced-motion: reduce){ .wd-deer,.wd-leg,.wd-bell,.wd-sleigh-body,.wd-pom,.wd-trail{animation:none} }
 
 /* --- полянка: ёлка, подарки, снеговик --- */
 .wd-ground{position:relative; z-index:1; margin-top:clamp(-170px,-10vw,-40px); height:clamp(200px,22vw,300px); pointer-events:none}
