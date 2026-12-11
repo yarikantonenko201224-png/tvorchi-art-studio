@@ -87,3 +87,111 @@
 @keyframes phSnow{to{background-position:20px 180px, -30px 260px}}
 [data-season="winter"] .ph2 .wrap{position:relative; z-index:1}
 @media (prefers-reduced-motion: reduce){ [data-season="winter"] .ph2::after{animation:none} }
+
+/* ================= Новогодний первый экран ================= */
+.lp-hero--winter{
+  padding-top:54px;
+  background:
+    radial-gradient(900px 340px at 50% 0%, rgba(214,234,255,.95), transparent 70%),
+    linear-gradient(180deg, #E4F1FF 0%, rgba(255,247,238,0) 420px);
+}
+@media(max-width:560px){ .lp-hero--winter{padding-top:40px} }
+.lp-hero--winter .plush, .lp-hero--winter .wrap, .lp-hero--winter .lp-garland{position:relative; z-index:2}
+
+/* --- гирлянда-фестоны сверху --- */
+.wd-top{position:absolute; left:0; right:0; top:0; height:54px; z-index:3; pointer-events:none}
+.wd-top svg{position:absolute; inset:0; width:100%; height:100%}
+.wd-top path{fill:none; stroke:#2A3550; stroke-width:2.2}
+.wd-tb{position:absolute; width:13px; height:19px; margin-left:-6.5px; margin-top:-2px; border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;
+  background:var(--c); box-shadow:0 0 14px 4px color-mix(in srgb, var(--c) 65%, transparent); animation:xlBlink 2.4s ease-in-out infinite; animation-delay:var(--d)}
+.wd-tb::before{content:''; position:absolute; left:3px; top:-4px; width:7px; height:6px; border-radius:2px; background:#3A3A4A}
+@media(max-width:560px){ .wd-top{height:38px} .wd-tb:nth-child(2n){display:none} .wd-tb{transform:scale(.8)} }
+
+/* --- шары на ниточках --- */
+.wd-baubles{position:absolute; left:0; right:0; top:0; height:260px; z-index:3; pointer-events:none}
+.wd-bauble{position:absolute; top:0; display:flex; flex-direction:column; align-items:center; transform-origin:50% 0; animation:wdSway 4.5s ease-in-out infinite}
+.wd-string{display:block; width:2px; height:var(--len); background:linear-gradient(#2A3550,#6B7590)}
+.wd-bauble svg{margin-top:-2px; filter:drop-shadow(0 8px 10px rgba(30,60,110,.25))}
+@keyframes wdSway{0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)}}
+@media(max-width:900px){ .wd-bauble:nth-child(2), .wd-bauble:nth-child(5){display:none} }
+@media(max-width:560px){ .wd-baubles{display:none} }
+
+/* --- звёздочки --- */
+.wd-twinkles{position:absolute; inset:0; height:520px; pointer-events:none; z-index:0}
+.wd-twinkles svg{position:absolute; animation:wdTwinkle 3s ease-in-out infinite}
+@keyframes wdTwinkle{0%,100%{opacity:.2; transform:scale(.6) rotate(0)} 50%{opacity:1; transform:scale(1.1) rotate(45deg)}}
+
+/* --- сани --- */
+.wd-sleigh{position:absolute; left:0; top:70px; z-index:1; pointer-events:none; animation:wdFly 26s linear infinite; opacity:.85}
+.wd-sleigh svg{display:block; animation:wdSleighBob 1.4s ease-in-out infinite}
+.wd-deer:nth-child(2){animation:wdSleighBob 1.4s ease-in-out infinite .2s}
+.wd-trail circle{animation:wdTwinkle 1.2s ease-in-out infinite}
+@keyframes wdFly{
+  0%{transform:translateX(-300px) translateY(30px) rotate(-6deg)}
+  38%{transform:translateX(calc(100vw + 40px)) translateY(-30px) rotate(-4deg)}
+  100%{transform:translateX(calc(100vw + 40px)) translateY(-30px)}
+}
+@keyframes wdSleighBob{50%{transform:translateY(-5px)}}
+@media(max-width:560px){ .wd-sleigh{top:46px} .wd-sleigh svg{width:160px; height:44px} }
+
+/* --- полянка: ёлка, подарки, снеговик --- */
+.wd-ground{position:relative; z-index:1; margin-top:clamp(-170px,-10vw,-40px); height:clamp(200px,22vw,300px); pointer-events:none}
+.wd-ground .wd-sign{pointer-events:auto}
+.wd-hills{position:absolute; left:0; right:0; bottom:0; width:100%; height:clamp(90px,10vw,140px)}
+.wd-hill-back{fill:#E3F0FC}
+.wd-hill-front{fill:#FFFFFF; filter:drop-shadow(0 -3px 0 #CFE3F5)}
+.wd-ground-row{position:relative; height:100%; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; padding-bottom:clamp(18px,2.6vw,34px)}
+.wd-left{position:relative; display:flex; align-items:flex-end}
+.wd-snowman{width:clamp(90px,10vw,150px); height:auto; display:block; overflow:visible}
+.wd-snowman-wave{transform-origin:112px 92px; animation:wdWave 1.6s ease-in-out infinite}
+@keyframes wdWave{0%,100%{transform:rotate(0)} 50%{transform:rotate(-22deg)}}
+.wd-snowman-scarf{transform-origin:98px 80px; animation:capyTail 3s ease-in-out infinite}
+.wd-say{position:absolute; left:calc(100% - 6px); top:-6px; white-space:nowrap; padding:6px 12px; border-radius:16px 16px 16px 4px; background:#fff; border:2px solid var(--ink-900);
+  font-size:clamp(18px,2vw,24px); color:#C8102E; transform:rotate(-4deg); animation:wdSay 4s ease-in-out infinite}
+@keyframes wdSay{0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(-1deg) translateY(-4px)}}
+.wd-right{position:relative; display:flex; align-items:flex-end}
+.wd-tree{width:clamp(150px,17vw,250px); height:auto; display:block; filter:drop-shadow(0 12px 14px rgba(20,70,40,.18))}
+.wd-tree-lights circle{animation:xlBlink 2s ease-in-out infinite}
+.wd-tree-balls circle{animation:wdBall 3s ease-in-out infinite}
+.wd-tree-balls circle:nth-child(2n){animation-delay:-1.4s}
+@keyframes wdBall{50%{filter:brightness(1.35)}}
+.wd-star{transform-origin:120px 30px; animation:wdStar 2.4s ease-in-out infinite}
+@keyframes wdStar{0%,100%{transform:scale(1) rotate(0)} 50%{transform:scale(1.12) rotate(8deg)}}
+.wd-gifts{position:absolute; left:-34%; bottom:-6px; width:clamp(100px,11vw,170px); height:auto}
+.wd-gift{transform-box:fill-box; transform-origin:50% 100%; animation:giftHop 3.2s ease-in-out infinite}
+.wd-gift--2{animation-delay:-1s} .wd-gift--3{animation-delay:-2.1s}
+
+/* указатель */
+.wd-sign{position:relative; display:flex; flex-direction:column; align-items:center; text-decoration:none; align-self:flex-end; margin-bottom:4px; transform:rotate(-3deg); transition:transform .3s cubic-bezier(.25,1.35,.45,1)}
+.wd-sign:hover{transform:rotate(0) translateY(-4px)}
+.wd-sign-board{display:grid; justify-items:center; padding:10px 18px 10px 16px; background:#A86B3C; color:#FFF4E2; border:2px solid #5A3A22; border-radius:10px;
+  clip-path:polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); box-shadow:inset 0 -4px 0 rgba(0,0,0,.15); position:relative}
+.wd-sign-board::before{content:''; position:absolute; left:-2px; right:10%; top:-8px; height:12px; background:#fff; border-radius:8px 10px 4px 6px}
+.wd-sign-board b{font-family:var(--font-head); font-weight:800; font-size:clamp(14px,1.5vw,18px); letter-spacing:.01em}
+.wd-sign-board small{font-weight:700; font-size:12px; color:#FFE08A}
+.wd-sign-post{width:10px; height:clamp(40px,5vw,70px); background:#7A4A2A; border-radius:3px}
+
+@media(max-width:560px){
+  .wd-ground{height:190px; margin-top:6px}
+  .wd-ground-row{padding-bottom:22px}
+  .wd-say{display:none}
+  .wd-gifts{left:-50%; width:84px}
+  .wd-sign{position:absolute; left:50%; bottom:58px; transform:translateX(-50%) rotate(-3deg)}
+  .wd-sign:hover{transform:translateX(-50%)}
+}
+@media (prefers-reduced-motion: reduce){
+  .wd-tb,.wd-bauble,.wd-twinkles svg,.wd-sleigh,.wd-sleigh svg,.wd-trail circle,.wd-snowman-wave,.wd-snowman-scarf,.wd-say,.wd-tree-lights circle,.wd-tree-balls circle,.wd-star,.wd-gift{animation:none}
+  .wd-sleigh{display:none}
+}
+
+.wd-pines path{fill:#CFE3F5}
+.wd-pines path.wd-pine-snow{fill:#fff}
+.wd-pines-svg{position:absolute; left:0; right:0; bottom:clamp(40px,5vw,70px); width:100%; height:clamp(70px,8vw,120px)}
+.wd-ground::after{content:''; position:absolute; left:0; right:0; bottom:-48px; height:48px; background:linear-gradient(#fff, var(--bg)); pointer-events:none}
+.wd-canes{display:flex; align-items:flex-end; gap:6px; margin-left:10px; margin-bottom:2px}
+.wd-canes svg{width:clamp(18px,2vw,28px); height:auto; transform-origin:50% 100%; animation:wdCane 4s ease-in-out infinite}
+.wd-canes svg:nth-child(2){animation-delay:-1.6s; transform:rotate(8deg)}
+@keyframes wdCane{50%{transform:rotate(-6deg)}}
+@media(max-width:560px){ .wd-canes{display:none} }
+@media (prefers-reduced-motion: reduce){ .wd-canes svg{animation:none} }
+@media(max-width:560px){ .wd-ground{margin-top:14px} .wd-tree{width:120px} .wd-snowman{width:84px} }

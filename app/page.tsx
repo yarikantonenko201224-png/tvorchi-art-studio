@@ -12,6 +12,7 @@ import { currentSeason } from '@/lib/season';
 import Bats from '@/components/season/Bats';
 import Snow from '@/components/season/Snow';
 import Lights from '@/components/season/Lights';
+import { TopGarland, Baubles, Sleigh, Twinkles, WinterGround } from '@/components/season/WinterDecor';
 import {
   AGE_GROUPS, ALL_INCLUSIVE, FAQ, GROUP_SIZE_MAX, MASTER_CLASSES, PRICES, STUDIO, TRIAL_PRICE,
   lessonsByAge,
@@ -64,9 +65,17 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------- первый экран ---------- */}
-      <section className="lp-hero">
+      <section className={`lp-hero${winter ? ' lp-hero--winter' : ''}`}>
         <Reveal />
-        {winter && <Snow />}
+        {winter && (
+          <>
+            <Twinkles />
+            <Sleigh />
+            <Snow />
+            <TopGarland />
+            <Baubles />
+          </>
+        )}
         <div className="lp-confetti" aria-hidden="true" style={winter ? { display: 'none' } : undefined}>
           {CONFETTI.map((c, i) => (
             <i key={i} style={{ left: c.x, top: c.y, width: c.s, height: c.s, background: halloween ? CONFETTI_HALLOWEEN[i] : c.c, animationDelay: `${-i * 1.3}s`, ['--dx' as string]: c.dx, ['--dy' as string]: c.dy }} />
@@ -119,6 +128,8 @@ export default async function HomePage() {
             <Capy size={190} hat={halloween} winter={winter} />
           </div>
         </div>
+
+        {winter && <WinterGround campHref={`/anonsy/${WINTER_CAMP.slug}`} campOn={winterCampOn} />}
 
         <div className="wrap">
           <div className="lp-stats">
