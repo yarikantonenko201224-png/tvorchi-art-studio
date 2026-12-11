@@ -5,12 +5,15 @@ export default function Capy({
   size = 180,
   mood = 'happy',
   hat = false,
+  winter = false,
   className,
 }: {
   size?: number;
   mood?: 'happy' | 'wink';
   /** шляпа ведьмы вместо мандаринки — на Halloween */
   hat?: boolean;
+  /** зимой: вязаная шапка с помпоном и шарф */
+  winter?: boolean;
   className?: string;
 }) {
   return (
@@ -44,7 +47,23 @@ export default function Capy({
       <circle cx="58" cy="116" r="9" fill="#F7A6B8" opacity=".75" />
       <circle cx="142" cy="116" r="9" fill="#F7A6B8" opacity=".75" />
       <path d="M88 140q12 8 24 0" fill="none" stroke="#3A2418" strokeWidth="3" strokeLinecap="round" />
-      {hat ? (
+      {winter && (
+        <g className="capy-scarf">
+          <path d="M46 146 C 70 160, 130 160, 154 146 L 156 160 C 130 174, 70 174, 44 160 Z" fill="#2F7FD0" />
+          <path d="M60 152 C 64 156, 68 158, 72 159 L 70 171 C 66 170, 62 168, 58 166 Z M92 160 h10 v13 h-10z M124 159 C 128 158, 132 156, 138 152 L 142 166 C 136 169, 132 170, 126 171 Z" fill="#FFFFFF" opacity=".9" />
+          <path className="capy-scarf-tail" d="M128 160 L 150 162 L 146 196 L 132 194 Z" fill="#2F7FD0" />
+          <path d="M131 186 h17 M130 192 h17" stroke="#F26F21" strokeWidth="3" />
+        </g>
+      )}
+      {winter ? (
+        <g className="capy-beanie">
+          <path d="M44 66 C 44 26, 156 26, 156 66 Z" fill="#F26F21" />
+          <path d="M70 34 C 72 46, 72 56, 70 66 M100 28 V 66 M130 34 C 128 46, 128 56, 130 66" stroke="#D85A12" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <rect x="38" y="58" width="124" height="18" rx="9" fill="#2F7FD0" />
+          <path d="M48 67 h8 M64 67 h8 M80 67 h8 M96 67 h8 M112 67 h8 M128 67 h8 M144 67 h8" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+          <circle className="capy-pom" cx="100" cy="22" r="15" fill="#FFFFFF" stroke="#DCEBFA" strokeWidth="3" />
+        </g>
+      ) : hat ? (
         <g className="capy-hat">
           <path d="M70 52 C 84 40, 92 22, 104 4 C 110 -2, 122 2, 126 10 C 118 8, 114 12, 116 22 C 118 34, 124 44, 132 52 Z" fill="#2B1A4F" />
           <path d="M80 44 C 94 40, 112 40, 126 44 L 129 50 C 112 46, 94 46, 77 50 Z" fill="#F26F21" />

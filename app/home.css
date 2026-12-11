@@ -453,3 +453,70 @@
 @media(min-width:900px){ .lp-place-map{height:280px} }
 /* блоки, видимые сразу при загрузке, появляются без «выезда» */
 .js-rv [data-reveal].rv-now, .js-rv .lp-steps.rv-now .lp-step{transition:none !important}
+
+/* ===== Winter Camp на главной ===== */
+.lp-wc-sec{padding-bottom:0}
+.lp-wc{
+  position:relative; display:grid; gap:24px; overflow:hidden; text-decoration:none; color:var(--ink-900);
+  padding:34px 24px 70px; border-radius:36px; border:2px solid var(--ink-900); box-shadow:0 8px 0 var(--ink-900);
+  background:
+    radial-gradient(500px 300px at 85% 0%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgba(255,214,170,.5), transparent 60%),
+    linear-gradient(180deg, #CFE7FF 0%, #E9F4FF 55%, #F7FBFF 100%);
+}
+@media(min-width:900px){ .lp-wc{grid-template-columns:1.05fr .95fr; padding:48px 52px 90px; align-items:center} }
+.lp-wc-snow{z-index:0}
+.lp-wc-snow .snow-f{color:#FFFFFF}
+.lp-wc-snow .snow-f i{background:#FFFFFF; box-shadow:0 0 0 2px rgba(140,190,235,.6)}
+.lp-wc-text{position:relative; z-index:1}
+.lp-wc-dates{display:inline-block; padding:8px 16px; border-radius:999px; background:var(--brand-orange); color:#fff; font-family:var(--font-head); font-weight:800; font-size:15px; transform:rotate(-2deg); box-shadow:0 4px 0 var(--ink-900)}
+.lp-wc-logo{margin:16px 0 0; font-family:var(--font-plush), var(--font-display), sans-serif; font-weight:1000; line-height:.86; letter-spacing:-.01em}
+.lp-wc-logo small{display:block; font-size:clamp(22px,3vw,30px); letter-spacing:.06em; color:#5A3A22; margin-bottom:6px}
+.lp-wc-logo span{display:inline-block; font-size:clamp(56px,9vw,104px)}
+.lp-wc-w{color:var(--brand-orange); text-shadow:0 6px 0 #B24A0C; margin-right:.12em}
+.lp-wc-c{color:#2F7FD0; text-shadow:0 6px 0 #164A80}
+.lp-wc:hover .lp-wc-w{animation:wcJiggle .6s ease}
+.lp-wc:hover .lp-wc-c{animation:wcJiggle .6s ease .08s}
+@keyframes wcJiggle{30%{transform:rotate(-3deg) scale(1.04)} 60%{transform:rotate(2deg)}}
+.lp-wc-text > p{margin:14px 0 0; font-size:18px; line-height:1.45; color:var(--ink-700); max-width:40ch}
+.lp-wc-shifts{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:8px; max-width:440px}
+.lp-wc-shifts li{display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:999px; background:var(--soft); color:var(--tone); font-weight:800; font-family:var(--font-head); font-size:16px; border:2px solid rgba(27,18,48,.08)}
+.lp-wc-shifts li b{min-width:86px; color:var(--ink-900)}
+.lp-wc-shifts li span{font-size:20px}
+.lp-wc-facts{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.lp-wc-facts span{padding:7px 12px; border-radius:12px; background:rgba(255,255,255,.8); font-weight:700; font-size:14px; border:1.5px solid #CFE3F5}
+.lp-wc-btn{margin-top:22px; display:inline-grid; place-items:center; box-shadow:0 5px 0 var(--ink-900)}
+.lp-wc-posters{position:relative; z-index:1; height:320px}
+@media(min-width:900px){ .lp-wc-posters{height:440px} }
+.lp-wc-p{position:absolute; top:50%; left:50%; width:44%; max-width:220px; border-radius:16px; border:5px solid #fff; box-shadow:0 20px 40px rgba(30,80,140,.3); transition:transform .5s cubic-bezier(.25,1.35,.45,1)}
+.lp-wc-p--0{transform:translate(-120%,-46%) rotate(-9deg)}
+.lp-wc-p--1{transform:translate(-50%,-50%) rotate(2deg); z-index:2; width:54%; max-width:270px}
+.lp-wc-p--2{transform:translate(20%,-44%) rotate(8deg)}
+.lp-wc:hover .lp-wc-p--0{transform:translate(-132%,-50%) rotate(-13deg)}
+.lp-wc:hover .lp-wc-p--1{transform:translate(-50%,-54%) rotate(0) scale(1.04)}
+.lp-wc:hover .lp-wc-p--2{transform:translate(32%,-48%) rotate(12deg)}
+.lp-wc-drift{position:absolute; left:0; right:0; bottom:-1px; width:100%; height:70px; fill:#fff; z-index:1; filter:drop-shadow(0 -4px 0 rgba(160,205,240,.6))}
+
+/* ===== сертифікат під ялинку ===== */
+.lp-gift-sec{padding-top:28px; padding-bottom:0}
+.lp-gift{
+  display:grid; gap:18px; align-items:center; text-decoration:none; color:#fff; padding:24px 26px; border-radius:30px;
+  background:linear-gradient(120deg,#C8102E,#E2443A 60%,#F26F21); border:2px solid var(--ink-900); box-shadow:0 6px 0 var(--ink-900);
+  position:relative; overflow:hidden
+}
+.lp-gift::after{content:''; position:absolute; inset:0; background:radial-gradient(circle at 90% 10%, rgba(255,255,255,.25), transparent 35%); pointer-events:none}
+@media(min-width:760px){ .lp-gift{grid-template-columns:auto 1fr auto; padding:26px 34px} }
+.lp-gift .t-hand{color:#FFE08A}
+.lp-gift h3{margin:2px 0 0; font-family:var(--font-head); font-weight:800; font-size:clamp(24px,3.2vw,34px); letter-spacing:-.02em; color:#fff}
+.lp-gift p{margin:6px 0 0; color:rgba(255,255,255,.88); line-height:1.45; max-width:52ch}
+.lp-gift .btn{background:#fff; color:var(--ink-900); display:inline-grid; place-items:center}
+.lp-gift-box{position:relative; width:86px; height:78px; display:block; animation:giftHop 2.6s ease-in-out infinite}
+.lp-gift-box::before{content:''; position:absolute; left:4px; right:4px; bottom:0; height:56px; border-radius:8px; background:#FBD668; border:2px solid var(--ink-900)}
+.lp-gift-box::after{content:''; position:absolute; left:0; right:0; top:14px; height:18px; border-radius:6px; background:#FFE9A3; border:2px solid var(--ink-900)}
+.lp-gift-box i{position:absolute; left:50%; top:14px; bottom:0; width:12px; margin-left:-6px; background:#2F7FD0; z-index:1; border-left:2px solid var(--ink-900); border-right:2px solid var(--ink-900)}
+.lp-gift-box b{position:absolute; left:50%; top:-2px; width:40px; height:20px; margin-left:-20px; z-index:2;
+  background:radial-gradient(ellipse at 25% 60%, #2F7FD0 45%, transparent 47%), radial-gradient(ellipse at 75% 60%, #2F7FD0 45%, transparent 47%)}
+@keyframes giftHop{0%,80%,100%{transform:none} 86%{transform:translateY(-8px) rotate(-4deg)} 92%{transform:translateY(0) rotate(3deg)}}
+@media (prefers-reduced-motion: reduce){ .lp-gift-box{animation:none} }
+.lp-wc-shifts li b{white-space:nowrap}
+@media(max-width:560px){ .lp-wc-shifts li{font-size:14px; padding:9px 12px; gap:8px} .lp-wc-shifts li b{min-width:72px} .lp-wc{padding:28px 18px 64px} }

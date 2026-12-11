@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
-import { AUTUMN_CAMP, AUTUMN_TRIP, OCT_SERIES, PARTIES } from '@/lib/events';
+import { AUTUMN_CAMP, AUTUMN_TRIP, OCT_SERIES, PARTIES, WINTER_CAMP } from '@/lib/events';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/sertyfikaty', 0.7, 'monthly'],
     ['/pidbir', 0.6, 'monthly'],
     ['/faq', 0.6, 'monthly'],
+    [`/anonsy/${WINTER_CAMP.slug}`, 0.9, 'weekly'],
     [`/anonsy/${AUTUMN_CAMP.slug}`, 0.7, 'weekly'],
     [`/anonsy/${AUTUMN_TRIP.slug}`, 0.6, 'weekly'],
     [`/anonsy/${PARTIES.slug}`, 0.7, 'weekly'],

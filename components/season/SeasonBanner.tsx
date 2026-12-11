@@ -19,11 +19,10 @@ function kyivNow(): string {
   return `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
 }
 
-const ICONS = ['🍂', '🎃', '🎨', '🦇'];
 
 export default function SeasonBanner() {
   const path = usePathname();
-  const [items, setItems] = useState(() => activePromos('0000'));
+  const [items, setItems] = useState(() => activePromos(kyivNow()));
   const [i, setI] = useState(0);
 
   useEffect(() => {
@@ -40,7 +39,7 @@ export default function SeasonBanner() {
   const list = items.filter((p) => p.href !== path);
   if (!list.length || path?.startsWith('/admin')) return null;
   const cur = list[i % list.length];
-  const icon = ICONS[Math.max(0, activePromos('0000').findIndex((p) => p.href === cur.href))];
+  const icon = cur.icon;
 
   return (
     <Link href={cur.href} className="hw-banner" aria-live="polite">

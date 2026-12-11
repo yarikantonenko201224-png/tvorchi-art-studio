@@ -32,7 +32,7 @@ const PAYLOAD_LABELS: Record<string, string> = {
   age: 'Вік', package: 'Пакет', duration: 'Тривалість', theme: 'Тематика', date: 'Дата',
   recipient: 'Кому', kind: 'Що', lesson: 'Заняття', masterclass: 'МК', format: 'Формат',
   toName: 'Отримувач', fromName: 'Від кого', comment: 'Коментар',
-  camp: 'Табір', campFormat: 'Формат',
+  camp: 'Табір', campFormat: 'Формат', campPlace: 'Локація', days: 'Дні', daysCount: 'Кількість днів', shift: 'Зміна',
   event: 'Подія', session: 'Захід і дата', venue: 'Де', addons: 'Додати', seats: 'Місць', kids: 'Дітей',
 };
 

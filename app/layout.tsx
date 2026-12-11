@@ -10,6 +10,7 @@ import './fonts.css';
 import './globals.css';
 import './theme.css';
 import './season.css';
+import './winter.css';
 import './inner.css';
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="uk">
       <body data-season={season ?? undefined}>
-        {season === 'halloween' && <SeasonBanner />}
+        {season && <SeasonBanner />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd()) }} />
         <Header />
         <div className="shell">{children}</div>

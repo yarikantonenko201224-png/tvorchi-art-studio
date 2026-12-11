@@ -257,6 +257,58 @@ function seriesAnnouncements(nowKyiv: string): Announcement[] {
   });
 }
 
+/* ---------- Зимовий табір: TVORCHI Winter Camp ---------- */
+
+export type WinterPlace = 'rakivka' | 'molodizhny';
+export interface WinterShift { id: string; title: string; dates: string; icon: string; tone: string; soft: string; days: string[] }
+
+export const WINTER_CAMP = {
+  slug: 'winter-camp',
+  title: 'TVORCHI Winter Camp',
+  subtitle: 'Зимові канікули, наповнені творчістю та пригодами!',
+  dates: '24 грудня – 8 січня',
+  startsAt: '2026-12-24 09:00',
+  endsAt: '2027-01-08 13:00',
+  time: '09:00–13:00',
+  age: '5–10 років',
+  ages: [5, 6, 7, 8, 9, 10],
+  price: 'від 350 ₴/день за абонементом',
+  priceFrom: 350,
+  directKeyword: 'WINTER',
+  poster: '/events/winter-camp/cover.jpg',
+  posters: [
+    { src: '/events/winter-camp/cover.jpg', alt: 'TVORCHI Winter Camp, 24 грудня – 8 січня' },
+    { src: '/events/winter-camp/kanikuly.jpg', alt: 'Цієї зими ми підготували для дітей особливі канікули' },
+    { src: '/events/winter-camp/zminy.jpg', alt: 'Три тематичні зміни' },
+    { src: '/events/winter-camp/umovy.jpg', alt: 'Формат та умови: 09:00–13:00, для дітей 5–10 років' },
+    { src: '/events/winter-camp/lokacii.jpg', alt: 'Локації: Раківка та Молодіжний' },
+  ],
+  activities: [
+    { icon: '🎨', title: 'Творчі майстер-класи', text: 'зимові роботи, які дитина забирає додому' },
+    { icon: '🧪', title: 'Експерименти', text: 'досліди, від яких очі горять сильніше за гірлянду' },
+    { icon: '🗺️', title: 'Тематичні квести', text: 'карта, загадки й командна пригода у кожній зміні' },
+    { icon: '⛄', title: 'Командні ігри', text: 'рух, сміх і зимовий настрій' },
+    { icon: '🤝', title: 'Нові знайомства', text: 'нові друзі, з якими хочеться повертатися' },
+  ],
+  /* Робочі дні табору. Вихідні та 1–3 січня студія відпочиває. */
+  shifts: [
+    { id: 'christmas', title: 'Christmas Magic', dates: '24–25.12', icon: '🎄', tone: '#C8102E', soft: '#FDE3E6', days: ['2026-12-24', '2026-12-25'] },
+    { id: 'factory', title: 'New Year Factory', dates: '28–31.12', icon: '✨', tone: '#C98A00', soft: '#FFF1C9', days: ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'] },
+    { id: 'wonderland', title: 'Winter Wonderland', dates: '04–08.01', icon: '⛄', tone: '#1F6FB2', soft: '#DDEEFF', days: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'] },
+  ] as WinterShift[],
+  places: {
+    rakivka: { title: 'Раківка', note: 'усі дні табору', address: 'вул. Білаша, 2Г' },
+    molodizhny: { title: 'Молодіжний', note: 'понеділок, середа та п’ятниця', address: 'вул. Лесі Українки, 37А' },
+  },
+  /* На Молодіжному — лише пн, ср, пт */
+  molodizhnyDays: ['2026-12-25', '2026-12-28', '2026-12-30', '2027-01-04', '2027-01-06', '2027-01-08'],
+};
+
+export function winterDaysFor(place: WinterPlace): string[] {
+  const all = WINTER_CAMP.shifts.flatMap((s) => s.days);
+  return place === 'rakivka' ? all : all.filter((d) => WINTER_CAMP.molodizhnyDays.includes(d));
+}
+
 /* ---------- Спецпроєкти как обычные анонсы ----------
    Чтобы табір и поездка сами появлялись в «Що буде найближчим часом» и на /anonsy,
    даже если студия не завела их в админке. Если в админке уже есть такой анонс
@@ -272,6 +324,25 @@ interface Special {
 }
 
 const SPECIALS: Special[] = [
+  {
+    href: `/anonsy/${WINTER_CAMP.slug}`,
+    match: /winter|зимов/i,
+    startsAt: WINTER_CAMP.startsAt,
+    endsAt: WINTER_CAMP.endsAt,
+    item: {
+      id: `camp-${WINTER_CAMP.slug}`,
+      title: WINTER_CAMP.title,
+      cover: WINTER_CAMP.poster,
+      startsAt: WINTER_CAMP.startsAt,
+      endsAt: WINTER_CAMP.endsAt,
+      place: 'Раківка · Молодіжний',
+      age: WINTER_CAMP.age,
+      short: `${WINTER_CAMP.subtitle} Три тематичні зміни, ${WINTER_CAMP.time}.`,
+      price: WINTER_CAMP.price,
+      link: `/anonsy/${WINTER_CAMP.slug}`,
+      active: true,
+    },
+  },
   {
     href: `/anonsy/${AUTUMN_CAMP.slug}`,
     match: /таб[іо]р/i,
@@ -327,14 +398,18 @@ export function withEvents(list: Announcement[], nowKyiv: string): Announcement[
 
 /** Что сейчас крутить в сезонной ленте и на главной — по порядку дат. */
 export function activePromos(nowKyiv: string) {
-  const list: { href: string; title: string; when: string; endsAt: string }[] = [];
+  const list: { href: string; title: string; when: string; endsAt: string; icon: string }[] = [];
+  if (nowKyiv <= WINTER_CAMP.endsAt)
+    list.push({ href: `/anonsy/${WINTER_CAMP.slug}`, title: 'Winter Camp', when: WINTER_CAMP.dates, endsAt: WINTER_CAMP.endsAt, icon: '❄️' });
+  if (nowKyiv >= '2026-12-01' && nowKyiv <= '2027-01-07 23:59')
+    list.push({ href: '/sertyfikaty', title: 'Сертифікат під ялинку', when: 'творчий подарунок', endsAt: '2027-01-07 23:59', icon: '🎁' });
   if (nowKyiv <= AUTUMN_TRIP.endsAt)
-    list.push({ href: `/anonsy/${AUTUMN_TRIP.slug}`, title: 'Осіння пригода', when: AUTUMN_TRIP.date, endsAt: AUTUMN_TRIP.endsAt });
+    list.push({ href: `/anonsy/${AUTUMN_TRIP.slug}`, title: 'Осіння пригода', when: AUTUMN_TRIP.date, endsAt: AUTUMN_TRIP.endsAt, icon: '🍂' });
   if (nowKyiv <= AUTUMN_CAMP.endsAt)
-    list.push({ href: `/anonsy/${AUTUMN_CAMP.slug}`, title: 'Осінній страшний табір', when: AUTUMN_CAMP.dates, endsAt: AUTUMN_CAMP.endsAt });
+    list.push({ href: `/anonsy/${AUTUMN_CAMP.slug}`, title: 'Осінній страшний табір', when: AUTUMN_CAMP.dates, endsAt: AUTUMN_CAMP.endsAt, icon: '🎃' });
   if (nowKyiv <= SERIES_END)
-    list.push({ href: `/anonsy/${OCT_SERIES.slug}`, title: 'Жовтневі майстер-класи', when: OCT_SERIES.range, endsAt: SERIES_END });
+    list.push({ href: `/anonsy/${OCT_SERIES.slug}`, title: 'Жовтневі майстер-класи', when: OCT_SERIES.range, endsAt: SERIES_END, icon: '🎨' });
   if (nowKyiv <= PARTIES.until)
-    list.push({ href: `/anonsy/${PARTIES.slug}`, title: 'Halloween-вечірки', when: 'на вашу дату', endsAt: PARTIES.until });
+    list.push({ href: `/anonsy/${PARTIES.slug}`, title: 'Halloween-вечірки', when: 'на вашу дату', endsAt: PARTIES.until, icon: '🦇' });
   return list;
 }

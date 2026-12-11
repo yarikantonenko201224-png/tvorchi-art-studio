@@ -45,7 +45,46 @@ function Pumpkin({ cx }: { cx: number }) {
   );
 }
 
-export default function Plush({ halloween = false }: { halloween?: boolean }) {
+/* Зимой на буквах лежит пушистый снег. Для каждой буквы — свои «шапки»:
+   у V и H их две (на кончиках), у остальных одна. x — смещение от центра, w — ширина. */
+const SNOW_CAPS: Record<string, { x: number; w: number; y: number }[]> = {
+  T: [{ x: -2, w: 176, y: 52 }],
+  V: [{ x: -62, w: 70, y: 52 }, { x: 62, w: 70, y: 52 }],
+  O: [{ x: 0, w: 122, y: 50 }],
+  R: [{ x: -8, w: 140, y: 52 }],
+  C: [{ x: -8, w: 116, y: 50 }],
+  H: [{ x: -64, w: 66, y: 52 }, { x: 64, w: 66, y: 52 }],
+  I: [{ x: 0, w: 68, y: 52 }],
+};
+function capPath(cx: number, w: number, y: number): string {
+  const l = cx - w / 2, r = cx + w / 2, b = w / 8;
+  // пухлый верх из «комочков» и неровный низ с двумя каплями
+  return `M${l} ${y + 6}
+    C ${l - 4} ${y - 8}, ${l + b} ${y - 16}, ${l + 2 * b} ${y - 12}
+    C ${l + 3 * b} ${y - 22}, ${cx - b} ${y - 22}, ${cx} ${y - 16}
+    C ${cx + b} ${y - 24}, ${r - 2 * b} ${y - 20}, ${r - b} ${y - 12}
+    C ${r} ${y - 14}, ${r + 6} ${y - 4}, ${r} ${y + 6}
+    C ${r - b} ${y + 12}, ${r - 2 * b} ${y + 8}, ${r - 2.6 * b} ${y + 10}
+    C ${r - 3 * b} ${y + 24}, ${r - 3.8 * b} ${y + 24}, ${r - 4 * b} ${y + 10}
+    C ${cx - b} ${y + 12}, ${l + 3 * b} ${y + 8}, ${l + 2.4 * b} ${y + 10}
+    C ${l + 2 * b} ${y + 20}, ${l + 1.2 * b} ${y + 20}, ${l + b} ${y + 9}
+    C ${l + b / 2} ${y + 10}, ${l} ${y + 9}, ${l} ${y + 6} Z`;
+}
+function SnowCaps({ ch, cx }: { ch: string; cx: number }) {
+  const caps = SNOW_CAPS[ch] ?? [];
+  return (
+    <g className="pl-snow">
+      {caps.map((c, i) => (
+        <g key={i}>
+          <path d={capPath(cx + c.x, c.w, c.y + 5)} fill="#B9D8F2" />
+          <path d={capPath(cx + c.x, c.w, c.y)} fill="#FFFFFF" filter="url(#plushFur)" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+export default function Plush({ halloween = false, winter = false }: { halloween?: boolean; winter?: boolean }) {
   const wordRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -109,7 +148,7 @@ export default function Plush({ halloween = false }: { halloween?: boolean }) {
   }, []);
 
   return (
-    <div className={`plush${halloween ? ' plush--halloween' : ''}`}>
+    <div className={`plush${halloween ? ' plush--halloween' : ''}${winter ? ' plush--winter' : ''}`}>
       <svg className="plush-waves" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 80 C 180 20, 360 140, 540 80 S 900 20, 1080 80 S 1360 140, 1440 70" />
         <path d="M0 140 C 200 80, 380 200, 560 140 S 920 80, 1100 140 S 1380 200, 1440 130" />
@@ -163,6 +202,7 @@ export default function Plush({ halloween = false }: { halloween?: boolean }) {
                         {l.ch}
                       </text>
                       {halloween && l.ch === 'O' && <Pumpkin cx={box / 2} />}
+                      {winter && <SnowCaps ch={l.ch} cx={box / 2 + l.dx} />}
                     </svg>
                   </span>
                 </span>

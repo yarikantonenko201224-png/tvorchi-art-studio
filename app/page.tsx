@@ -7,9 +7,11 @@ import Reveal from '@/components/home/Reveal';
 import CountUp from '@/components/home/CountUp';
 import { getAnnouncements, upcoming } from '@/lib/announcements';
 import { getGallery, getMasterclassPhotos, nowKyivLocal } from '@/lib/content';
-import { AUTUMN_CAMP, PARTIES, isCampActive, withEvents } from '@/lib/events';
+import { AUTUMN_CAMP, PARTIES, WINTER_CAMP, isCampActive, withEvents } from '@/lib/events';
 import { currentSeason } from '@/lib/season';
 import Bats from '@/components/season/Bats';
+import Snow from '@/components/season/Snow';
+import Lights from '@/components/season/Lights';
 import {
   AGE_GROUPS, ALL_INCLUSIVE, FAQ, GROUP_SIZE_MAX, MASTER_CLASSES, PRICES, STUDIO, TRIAL_PRICE,
   lessonsByAge,
@@ -43,7 +45,11 @@ const CONFETTI_HALLOWEEN = ['#F26F21', '#7A4FD1', '#3DAA5C', '#F26F21', '#2B1A4F
 
 export default async function HomePage() {
   const now = nowKyivLocal();
-  const halloween = currentSeason() === 'halloween';
+  const season = currentSeason();
+  const halloween = season === 'halloween';
+  const winter = season === 'winter';
+  const winterCampOn = now <= WINTER_CAMP.endsAt && now >= '2026-11-15';
+  const giftOn = winter && now <= '2027-01-07 23:59';
   const campOn = isCampActive(AUTUMN_CAMP, now);
   const partiesOn = halloween && now <= PARTIES.until;
   const [events, works, mkPhotos] = await Promise.all([
@@ -60,13 +66,14 @@ export default async function HomePage() {
       {/* ---------- первый экран ---------- */}
       <section className="lp-hero">
         <Reveal />
-        <div className="lp-confetti" aria-hidden="true">
+        {winter && <Snow />}
+        <div className="lp-confetti" aria-hidden="true" style={winter ? { display: 'none' } : undefined}>
           {CONFETTI.map((c, i) => (
             <i key={i} style={{ left: c.x, top: c.y, width: c.s, height: c.s, background: halloween ? CONFETTI_HALLOWEEN[i] : c.c, animationDelay: `${-i * 1.3}s`, ['--dx' as string]: c.dx, ['--dy' as string]: c.dy }} />
           ))}
         </div>
         {halloween && <Bats />}
-        <Plush halloween={halloween} />
+        <Plush halloween={halloween} winter={winter} />
 
         <div className="wrap">
           <div className="lp-hero-row">
@@ -89,6 +96,7 @@ export default async function HomePage() {
 
         <div className="lp-garland">
           <span className="t-hand lp-garland-note">кожна робота йде додому того ж дня ↘</span>
+          {winter && <Lights />}
           <svg className="lp-rope" viewBox="0 0 1360 90" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 10 Q 680 100 1360 10" />
           </svg>
@@ -107,8 +115,8 @@ export default async function HomePage() {
             ))}
           </div>
           <div className="lp-capy">
-            <span className="lp-capy-say">{halloween ? 'бу! я Капі' : 'привіт! я Капі'}</span>
-            <Capy size={190} hat={halloween} />
+            <span className="lp-capy-say">{halloween ? 'бу! я Капі' : winter ? 'з зимою! я Капі' : 'привіт! я Капі'}</span>
+            <Capy size={190} hat={halloween} winter={winter} />
           </div>
         </div>
 
@@ -137,7 +145,12 @@ export default async function HomePage() {
           <div className="lp-marquee-track">
             {[0, 1].map((k) => (
               <span key={k} style={{ display: 'flex', gap: 40 }}>
-                {halloween ? (
+                {winter ? (
+                  <>
+                    <span>winter camp ❄</span><span>christmas magic 🎄</span><span>new year factory ✨</span>
+                    <span>winter wonderland ⛄</span><span>сертифікат під ялинку 🎁</span><span>зимові майстер-класи ✦</span>
+                  </>
+                ) : halloween ? (
                   <>
                     <span>осінній табір 🎃</span><span>лазертаг ✦</span><span>страшні експерименти 🧪</span>
                     <span>кінодень ✦</span><span>halloween-вечірка 🦇</span><span>грим і маски ✦</span>
@@ -153,6 +166,63 @@ export default async function HomePage() {
           </div>
         </div>
       </div>
+
+      {/* ---------- Winter Camp ---------- */}
+      {winterCampOn && (
+        <section className="lp-sec lp-wc-sec">
+          <div className="wrap">
+            <Link href={`/anonsy/${WINTER_CAMP.slug}`} className="lp-wc" data-reveal>
+              <Snow count={22} className="lp-wc-snow" />
+              <div className="lp-wc-text">
+                <span className="lp-wc-dates">{WINTER_CAMP.dates}</span>
+                <h2 className="lp-wc-logo" aria-label="TVORCHI Winter Camp">
+                  <small>TVORCHI</small>
+                  <span className="lp-wc-w">WINTER</span>
+                  <span className="lp-wc-c">CAMP</span>
+                </h2>
+                <p>{WINTER_CAMP.subtitle}</p>
+                <ul className="lp-wc-shifts">
+                  {WINTER_CAMP.shifts.map((sh) => (
+                    <li key={sh.id} style={{ ['--tone' as string]: sh.tone, ['--soft' as string]: sh.soft }}>
+                      <span aria-hidden="true">{sh.icon}</span><b>{sh.dates}</b>{sh.title}
+                    </li>
+                  ))}
+                </ul>
+                <div className="lp-wc-facts">
+                  <span>{WINTER_CAMP.time}</span><span>{WINTER_CAMP.age}</span><span>{WINTER_CAMP.price}</span>
+                </div>
+                <span className="btn lp-wc-btn">Обрати дні табору</span>
+              </div>
+              <div className="lp-wc-posters" aria-hidden="true">
+                {[WINTER_CAMP.posters[2].src, WINTER_CAMP.poster, WINTER_CAMP.posters[1].src].map((src, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={src} src={src} alt="" loading="lazy" className={`lp-wc-p lp-wc-p--${i}`} />
+                ))}
+              </div>
+              <svg className="lp-wc-drift" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 50 C 120 20, 220 60, 340 40 S 560 10, 700 38 S 940 70, 1060 34 S 1160 30, 1200 40 V80 H0Z" />
+              </svg>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- сертифікат під ялинку ---------- */}
+      {giftOn && (
+        <section className="lp-sec lp-gift-sec">
+          <div className="wrap">
+            <Link href="/sertyfikaty" className="lp-gift" data-reveal style={{ ['--rv-delay' as string]: '.08s' }}>
+              <span className="lp-gift-box" aria-hidden="true"><i /><b /></span>
+              <div>
+                <span className="t-hand">ідея подарунка</span>
+                <h3>Сертифікат під ялинку</h3>
+                <p>Заняття, абонемент чи майстер-клас для дитини або дорослого. Електронний надішлемо на e-mail, можна подарувати того ж дня.</p>
+              </div>
+              <span className="btn">Зібрати сертифікат</span>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* ---------- табір (пока идёт запись) ---------- */}
       {campOn && (
@@ -337,7 +407,7 @@ export default async function HomePage() {
               <h3>Свято, після якого не хочуть додому</h3>
               <p>Квест, майстер-клас, фотозона й частування. До 15 дітей, кожен забирає свою роботу. Від 2000 ₴.</p>
               <span className="btn btn--yellow">Зібрати свято</span>
-              <span className="lp-promo-capy" aria-hidden="true"><Capy size={190} mood="wink" hat={halloween} /></span>
+              <span className="lp-promo-capy" aria-hidden="true"><Capy size={190} mood="wink" hat={halloween} winter={winter} /></span>
             </Link>
 
             <Link href="/maister-klasy" className="lp-promo lp-promo--mk" data-reveal style={{ ['--rv-delay' as string]: '.12s' }}>
@@ -395,7 +465,7 @@ export default async function HomePage() {
       <section className="lp-sec--tight">
         <div className="wrap">
           <div className="lp-final" data-reveal="pop">
-            <span className="lp-final-capy" aria-hidden="true"><Capy size={170} hat={halloween} /></span>
+            <span className="lp-final-capy" aria-hidden="true"><Capy size={170} hat={halloween} winter={winter} /></span>
             <h2 className="t-h2">Приходьте на пробне заняття. Це {TRIAL_PRICE} ₴ і година творчості.</h2>
             <Link className="btn" href="/zapys">Записатися</Link>
           </div>
